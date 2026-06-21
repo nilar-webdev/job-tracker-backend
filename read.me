@@ -1,0 +1,161 @@
+# 🗂️ Job Tracker
+
+A full-stack job application tracker built to practice frontend, backend, and database integration. Track job applications with full CRUD functionality, status filtering, and Excel export.
+
+求人応募管理ツール。フロントエンド・バックエンド・データベース連携の学習を目的としたフルスタックアプリです。応募状況の登録・編集・削除・絞り込み・Excel エクスポートができます。
+
+---
+
+## ✨ Features / 機能
+
+- ➕ Add new job applications / 応募情報の新規登録
+- ✏️ Edit existing applications / 応募情報の編集
+- 🗑️ Delete applications / 応募情報の削除
+- 🔍 Filter by status (Applied / Interview / Offer / Rejected) / ステータス別の絞り込み
+- 📊 Export all applications to Excel / Excel ファイルへのエクスポート
+- 💾 Data persisted in SQLite database / SQLite データベースへのデータ保存
+
+---
+
+## 🛠️ Tech Stack / 技術スタック
+
+**Frontend**
+
+- React
+- TypeScript
+- Vite
+
+**Backend**
+
+- Python
+- FastAPI
+- SQLite
+- openpyxl (Excel export)
+
+---
+
+## 🏗️ Architecture / アーキテクチャ
+
+```
+React (localhost:5173)
+        │
+        │  fetch() — REST API calls
+        ▼
+FastAPI (localhost:8000)
+        │
+        │  SQL queries
+        ▼
+SQLite (jobs.db)
+```
+
+The React frontend communicates with the Python backend via REST API calls. The backend handles all data persistence using SQLite and generates Excel exports on demand.
+
+React フロントエンドは REST API 経由で Python バックエンドと通信します。バックエンドは SQLite でデータを永続化し、リクエストに応じて Excel ファイルを生成します。
+
+---
+
+## 📁 Project Structure / プロジェクト構成
+
+```
+job-tracker/                  # Frontend
+├── src/
+│   ├── components/
+│   │   ├── JobForm.tsx
+│   │   ├── JobList.tsx
+│   │   ├── JobCard.tsx
+│   │   └── FilterBar.tsx
+│   ├── types/
+│   │   └── job.ts
+│   ├── utils/
+│   │   └── storage.ts        # API calls to backend
+│   └── App.tsx
+└── package.json
+
+job-tracker-backend/           # Backend
+├── main.py                    # FastAPI app + endpoints
+├── database.py                # SQLite connection + queries
+├── export.py                  # Excel export logic
+└── requirements.txt
+```
+
+---
+
+## 🚀 Getting Started / セットアップ
+
+### Prerequisites / 前提条件
+
+- Node.js (v18+)
+- Python (3.10+)
+
+### 1. Backend Setup / バックエンドのセットアップ
+
+```bash
+cd job-tracker-backend
+python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # macOS/Linux
+
+pip install fastapi uvicorn openpyxl
+
+uvicorn main:app --reload
+```
+
+Backend runs at `http://127.0.0.1:8000`
+API docs available at `http://127.0.0.1:8000/docs`
+
+### 2. Frontend Setup / フロントエンドのセットアップ
+
+In a separate terminal / 別のターミナルで:
+
+```bash
+cd job-tracker
+npm install
+npm run dev
+```
+
+Frontend runs at `http://localhost:5173`
+
+> ⚠️ Both servers must be running at the same time.
+> バックエンドとフロントエンド、両方のサーバーを同時に起動してください。
+
+---
+
+## 📡 API Endpoints
+
+| Method | Endpoint         | Description                      |
+| ------ | ---------------- | -------------------------------- |
+| GET    | `/jobs`          | Get all job applications         |
+| POST   | `/jobs`          | Create a new job application     |
+| PUT    | `/jobs/{job_id}` | Update an existing application   |
+| DELETE | `/jobs/{job_id}` | Delete an application            |
+| GET    | `/jobs/export`   | Export all applications as Excel |
+
+---
+
+## 📝 Notes / 補足
+
+This project is configured for local development. CORS is set to allow requests only from `http://localhost:5173`. For production deployment, update `allow_origins` in `main.py` to match your deployed frontend URL.
+
+本プロジェクトはローカル開発環境向けに構成されています。CORS 設定は `http://localhost:5173` からのリクエストのみを許可しています。本番環境にデプロイする場合は、`main.py` 内の `allow_origins` を実際のフロントエンド URL に変更してください。
+
+---
+
+## 🎯 What I Learned / 学んだこと
+
+- Building a REST API from scratch with FastAPI
+- Connecting a React frontend to a Python backend via `fetch()`
+- SQLite database design and CRUD operations
+- Handling CORS in a full-stack local development setup
+- Generating downloadable Excel files server-side with openpyxl
+
+- FastAPI を使った REST API の構築
+- `fetch()`による React と Python バックエンドの連携
+- SQLite を用いたデータベース設計と CRUD 操作
+- ローカル開発環境における CORS 対応
+- openpyxl を使った Excel ファイルのサーバーサイド生成
+
+---
+
+## 👤 Author / 作成者
+
+Nilar San Shein
